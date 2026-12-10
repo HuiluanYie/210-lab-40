@@ -50,7 +50,7 @@ int main() {
         cout << "[3] Search for a task by ID\n";
         cout << "[4] Complete the next task\n";
         cout << "[5] Reopen the most recently completed task\n";
-        cout << "[6] Calculate remaining time\n";
+        cout << "[6] Calculate remaining time needed\n";
         cout << "[7] Exit\n";
         cout << "Choice --> ";
         cin >> choice;
@@ -66,19 +66,19 @@ int main() {
             break;
         
         case 3:
-            /* code */
+            cout << "Coming soon\n";
             break;
 
         case 4:
-            /* code */
+            cout << "Coming soon\n";
             break;
 
         case 5:
-            /* code */
+            cout << "Coming soon\n";
             break;
         
         case 6:
-            /* code */
+            cout << "Coming soon\n";
             break;
 
         case 7:
@@ -96,7 +96,7 @@ int main() {
 
 // Function definitions
 void display(const vector<Task> & tasks) {
-    // display_tasks() displays every task in the vector
+    // display() displays every task in the vector
     // arguments: the vector of tasks
     // returns: none
     cout << endl;
@@ -110,6 +110,9 @@ void display(const vector<Task> & tasks) {
 }
 
 void add_task(vector<Task> & tasks) {
+    // add_task() adds a task to the vector
+    // arguments: the vector of tasks
+    // returns: none
     Task t;
     bool valid;
     
@@ -125,7 +128,7 @@ void add_task(vector<Task> & tasks) {
                 valid = false;
             }
         }
-    } while (valid = false);
+    } while (!valid);
 
     // get name
     cout << "Enter task name: ";
