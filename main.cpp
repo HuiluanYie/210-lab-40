@@ -33,60 +33,62 @@ int main() {
 
     while (fin >> t.id)
     {
-        fin >> t.name;
+        getline(fin, t.name);
         fin >> t.minutes;
         tasks.push_back(t);
     }
     
     fin.close();
 
-    // menu
-    cout << "\n========== TASK MANAGER ==========\n";
-    cout << "[1] View all tasks\n";
-    cout << "[2] Add a task\n";
-    cout << "[3] Search for a task by ID\n";
-    cout << "[4] Complete the next task\n";
-    cout << "[5] Reopen the most recently completed task\n";
-    cout << "[6] Calculate remaining time\n";
-    cout << "[7] Exit\n";
-    cout << "Choice --> ";
-    cin >> choice;
-
-    switch (choice)
+    do
     {
-    case 1:
-        display(tasks);
-        break;
+        // menu
+        cout << "\n========== TASK MANAGER ==========\n";
+        cout << "[1] View all tasks\n";
+        cout << "[2] Add a task\n";
+        cout << "[3] Search for a task by ID\n";
+        cout << "[4] Complete the next task\n";
+        cout << "[5] Reopen the most recently completed task\n";
+        cout << "[6] Calculate remaining time\n";
+        cout << "[7] Exit\n";
+        cout << "Choice --> ";
+        cin >> choice;
 
-    case 2:
-        add_task(tasks);
-        break;
-    
-    case 3:
-        /* code */
-        break;
+        switch (choice)
+        {
+        case 1:
+            display(tasks);
+            break;
 
-    case 4:
-        /* code */
-        break;
+        case 2:
+            add_task(tasks);
+            break;
+        
+        case 3:
+            /* code */
+            break;
 
-    case 5:
-        /* code */
-        break;
-    
-    case 6:
-        /* code */
-        break;
+        case 4:
+            /* code */
+            break;
 
-    case 7:
-        cout << "Exiting.\n";
-        break;
-    
-    default:
-        cout << "Invalid choice.\n";
-        break;
-    }
+        case 5:
+            /* code */
+            break;
+        
+        case 6:
+            /* code */
+            break;
 
+        case 7:
+            cout << "Exiting.\n";
+            break;
+        
+        default:
+            cout << "Invalid choice.\n";
+            break;
+        }
+    } while (choice != 7);
 
     return 0;
 }
@@ -107,5 +109,12 @@ void display(const vector<Task> & tasks) {
 }
 
 void add_task(vector<Task> & tasks) {
-
+    Task t;
+    cout << "Enter task ID: ";
+    cin >> t.id;
+    cout << "Enter task name: ";
+    cin >> t.name;
+    cout << "Enter time to finish the task(in min): ";
+    cin >> t.minutes;
+    tasks.push_back(t);
 }
