@@ -2,12 +2,38 @@
 #include <iostream>
 #include <fstream>
 #include <iomanip>
+#include <string>
+#include <vector>
 using namespace std;
+
+struct Task {
+    int id;
+    string name;
+    int minutes;
+};
 
 // Function prototypes
 
 int main() {
+    // Variable declaration
     int choice;
+    vector<Task> tasks;
+    Task t;
+    
+    // File input
+    ifstream fin("tasks.txt");
+    if (!fin) {
+        cout << "Failed to file\n";
+        return -1;
+    }
+
+    while (fin >> t.id)
+    {
+        /* code */
+        
+    }
+    
+    fin.close();
 
     // menu
     cout << "\n========== TASK MANAGER ==========\n";
@@ -52,7 +78,7 @@ int main() {
         break;
     
     default:
-        cout << "Invalid .\n";
+        cout << "Invalid choice.\n";
         break;
     }
 
