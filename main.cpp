@@ -33,6 +33,7 @@ int main() {
 
     while (fin >> t.id)
     {
+        fin.ignore();
         getline(fin, t.name);
         fin >> t.minutes;
         tasks.push_back(t);
@@ -110,11 +111,36 @@ void display(const vector<Task> & tasks) {
 
 void add_task(vector<Task> & tasks) {
     Task t;
-    cout << "Enter task ID: ";
-    cin >> t.id;
+    bool valid;
+    
+    // get ID
+    do
+    {
+        cout << "Enter task ID: ";
+        cin >> t.id;
+        valid = true;
+        for (Task task : tasks) {// input validation
+            if (task.id == t.id) {
+                cout << "That task ID already exists.\n";
+                valid = false;
+            }
+        }
+    } while (valid = false);
+
+    // get name
     cout << "Enter task name: ";
-    cin >> t.name;
-    cout << "Enter time to finish the task(in min): ";
-    cin >> t.minutes;
+    cin.ignore();
+    getline(cin, t.name);
+
+    // get time
+    do
+    {
+        cout << "Enter time to finish the task(in min): ";
+        cin >> t.minutes;
+        if (t.minutes < 0) {
+            cout << "Invalid time.\n";
+        }
+    } while (t.minutes < 0);
+    
     tasks.push_back(t);
 }
