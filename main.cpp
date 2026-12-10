@@ -6,6 +6,8 @@
 #include <vector>
 using namespace std;
 
+const int W1 = 10, W2 = 30;
+
 struct Task {
     int id;
     string name;
@@ -14,6 +16,7 @@ struct Task {
 
 // Function prototypes
 void display(const vector<Task> &);
+void add_task(vector<Task> &);
 
 int main() {
     // Variable declaration
@@ -52,11 +55,11 @@ int main() {
     switch (choice)
     {
     case 1:
-        /* code */
+        display(tasks);
         break;
 
     case 2:
-        /* code */
+        add_task(tasks);
         break;
     
     case 3:
@@ -90,8 +93,19 @@ int main() {
 
 // Function definitions
 void display(const vector<Task> & tasks) {
+    // display_tasks() displays every task in the vector
+    // arguments: the vector of tasks
+    // returns: none
+    cout << endl;
+    cout << left << setw(W1) << "ID" << setw(W2) << "Task" << "Minutes\n";
+
+    cout << "--------------------------------------------------\n";
 
     for (Task task : tasks) {
-        cout << task.id << task.name << task.minutes << endl;
+        cout << setw(W1) << task.id << setw(W2) << task.name << task.minutes << endl;
     }
+}
+
+void add_task(vector<Task> & tasks) {
+
 }
