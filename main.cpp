@@ -13,6 +13,7 @@ struct Task {
 };
 
 // Function prototypes
+void display(const vector<Task> &);
 
 int main() {
     // Variable declaration
@@ -29,8 +30,9 @@ int main() {
 
     while (fin >> t.id)
     {
-        /* code */
-        
+        fin >> t.name;
+        fin >> t.minutes;
+        tasks.push_back(t);
     }
     
     fin.close();
@@ -87,3 +89,9 @@ int main() {
 }
 
 // Function definitions
+void display(const vector<Task> & tasks) {
+
+    for (Task task : tasks) {
+        cout << task.id << task.name << task.minutes << endl;
+    }
+}
